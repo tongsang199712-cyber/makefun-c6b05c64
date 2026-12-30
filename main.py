@@ -1,4 +1,9 @@
-"""Write the bus's one-sentence excuse to entry.txt."""
+"""Write the bus's one-sentence excuse to entry.txt.
+
+The joke: the bus saw the wave, but so many other hands were up at
+the same moment that stopping for every one of them would cost it
+the only break in its shift, so it pleads lunch instead of blindness.
+"""
 
 from pathlib import Path
 
@@ -16,6 +21,8 @@ def validate(line):
     assert "\n" not in line, "line must stay on one line"
     assert line.endswith("."), "line must end with a period"
     assert line.count(".") == 1, "line must be exactly one sentence"
+    assert "  " not in line, "line must not contain double spaces"
+    assert line == line.strip(), "line must not have padding spaces"
 
 
 def main():
