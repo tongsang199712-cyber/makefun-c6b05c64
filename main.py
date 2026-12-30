@@ -23,6 +23,8 @@ def validate(line):
     assert line.count(".") == 1, "line must be exactly one sentence"
     assert "  " not in line, "line must not contain double spaces"
     assert line == line.strip(), "line must not have padding spaces"
+    # A sentence starts capitalised; "You" also makes the accusation personal.
+    assert line[0].isupper(), "line must start with a capital letter"
 
 
 def main():
